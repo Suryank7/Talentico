@@ -4,6 +4,8 @@ import ProtectedRoute from "./components/protected-route";
 import { ThemeProvider } from "./components/theme-provider";
 import Lottie from "lottie-react";
 import Business from "../src/data/Business.json";
+import { Routes, Route } from "react-router-dom";
+import "./App.css";
 
 import LandingPage from "./pages/landing";
 import Onboarding from "./pages/onboarding";
@@ -12,6 +14,10 @@ import JobListing from "./pages/jobListing";
 import MyJobs from "./pages/my-jobs";
 import SavedJobs from "./pages/saved-jobs";
 import JobPage from "./pages/job";
+// import ResumeAnalyzer from "./pages/ResumeAnalyzer";
+import ResumeAnalyzer from "./pages/resumeAnalyzer";
+import InterviewCoach from "./pages/interviewCoach";
+
 
 import "./App.css";
 
@@ -20,6 +26,22 @@ const router = createBrowserRouter([
     element: <AppLayout />,
     children: [
       { path: "/", element: <LandingPage /> },
+      {
+        path: "/analyze-resume",
+        element: (
+          <ProtectedRoute>
+            <ResumeAnalyzer />
+          </ProtectedRoute>
+        ),
+      },
+      {
+        path: "/coding-practice",
+        element: (
+          <ProtectedRoute>
+            <InterviewCoach/>
+          </ProtectedRoute>
+        ),
+      },
       {
         path: "/onboarding",
         element: (
@@ -86,7 +108,6 @@ function App() {
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/20 to-black/70"></div>
       </div>
 
-      {/* Main App Content */}
       <RouterProvider router={router} />
     </ThemeProvider>
   );

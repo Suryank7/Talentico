@@ -36,17 +36,32 @@ const LandingPage = () => {
         </p>
       </section>
       <div className="flex gap-6 justify-center">
+        {/* NEW ANALYZE BUTTON (Left Side) */}
+       <Link to="/analyze-resume">
+          <Button variant="secondary" size="xl">
+            Analyze Resume
+          </Button>
+        </Link>
+
         <Link to={"/jobs"}>
           <Button variant="blue" size="xl">
             Find Jobs
           </Button>
         </Link>
+
         <Link to={"/post-job"}>
           <Button variant="destructive" size="xl">
             Post a Job
           </Button>
         </Link>
+
+         <Link to="/coding-practice">
+          <Button variant="secondary" size="xl">
+            Coding Practice
+          </Button>
+        </Link>
       </div>
+
       <Carousel
         plugins={[
           Autoplay({
@@ -122,9 +137,9 @@ const LandingPage = () => {
         </Card>
       </section>
 
-      <dic className="w-full text-center">
+      <div className="w-full text-center">
         <h2 className="text-4xl font-bold">Frequently Asked Questions</h2>
-      </dic>
+      </div>
       <Accordion type="single" className="w-full">
         {faqs.map((faq, index) => (
           <AccordionItem
