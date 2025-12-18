@@ -29,7 +29,7 @@ const router = createBrowserRouter([
       {
         path: "/analyze-resume",
         element: (
-          <ProtectedRoute>
+          <ProtectedRoute role="candidate">
             <ResumeAnalyzer />
           </ProtectedRoute>
         ),
@@ -37,7 +37,7 @@ const router = createBrowserRouter([
       {
         path: "/coding-practice",
         element: (
-          <ProtectedRoute>
+          <ProtectedRoute role="candidate">
             <InterviewCoach/>
           </ProtectedRoute>
         ),
@@ -61,7 +61,7 @@ const router = createBrowserRouter([
       {
         path: "/post-job",
         element: (
-          <ProtectedRoute>
+          <ProtectedRoute role="recruiter">
             <PostJob />
           </ProtectedRoute>
         ),
@@ -77,7 +77,7 @@ const router = createBrowserRouter([
       {
         path: "/saved-jobs",
         element: (
-          <ProtectedRoute>
+          <ProtectedRoute role="candidate">
             <SavedJobs />
           </ProtectedRoute>
         ),

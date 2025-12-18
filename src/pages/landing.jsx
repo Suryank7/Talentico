@@ -15,8 +15,10 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Link } from "react-router-dom";
+import { useUser } from "@clerk/clerk-react";
 
 const LandingPage = () => {
+  const { user } = useUser();
   return (
     <main className="flex flex-col gap-10 sm:gap-20 py-10 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6">
       
@@ -42,31 +44,40 @@ const LandingPage = () => {
 
         {/* Action Buttons */}
         <div className="flex flex-wrap gap-4 justify-center mt-12">
-          <Link to="/jobs">
-            <Button variant="default" size="xl" className="h-14 px-8 text-lg shadow-lg shadow-blue-500/20 hover:shadow-blue-500/40 transition-all">
-              Find Jobs
-            </Button>
-          </Link>
-          <Link to="/post-job">
-            <Button variant="destructive" size="xl" className="h-14 px-8 text-lg shadow-lg shadow-red-500/20 hover:shadow-red-500/40 transition-all">
-              Post a Job
-            </Button>
-          </Link>
+          {/* Show Find Jobs only if NOT a recruiter */}
+          {user?.unsafeMetadata?.role !== "recruiter" && (
+            <Link to="/jobs">
+              <Button variant="default" size="xl" className="h-14 px-8 text-lg shadow-lg shadow-blue-500/20 hover:shadow-blue-500/40 transition-all">
+                Find Jobs
+              </Button>
+            </Link>
+          )}
+          {/* Show Post a Job only if NOT a candidate */}
+          {user?.unsafeMetadata?.role !== "candidate" && (
+            <Link to="/post-job">
+              <Button variant="destructive" size="xl" className="h-14 px-8 text-lg shadow-lg shadow-red-500/20 hover:shadow-red-500/40 transition-all">
+                Post a Job
+              </Button>
+            </Link>
+          )}
         </div>
         
         {/* Secondary Actions */}
-        <div className="flex flex-wrap gap-4 justify-center mt-6">
-           <Link to="/analyze-resume">
-            <Button variant="outline" size="lg" className="glass-card hover:bg-white/10 border-white/10 text-foreground">
-              Analyze Resume
-            </Button>
-          </Link>
-           <Link to="/coding-practice">
-            <Button variant="outline" size="lg" className="glass-card hover:bg-white/10 border-white/10 text-foreground">
-              Coding Practice
-            </Button>
-          </Link>
-        </div>
+        {/* Show these only if NOT a recruiter */}
+        {user?.unsafeMetadata?.role !== "recruiter" && (
+          <div className="flex flex-wrap gap-4 justify-center mt-6">
+             <Link to="/analyze-resume">
+              <Button variant="outline" size="lg" className="glass-card hover:bg-white/10 border-white/10 text-foreground">
+                Analyze Resume
+              </Button>
+            </Link>
+             <Link to="/coding-practice">
+              <Button variant="outline" size="lg" className="glass-card hover:bg-white/10 border-white/10 text-foreground">
+                Coding Practice
+              </Button>
+            </Link>
+          </div>
+        )}
       </section>
 
       {/* Trust Signals */}

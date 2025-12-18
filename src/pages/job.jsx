@@ -107,7 +107,7 @@ const JobPage = () => {
         source={job?.requirements}
         className="bg-transparent sm:text-lg" // add global ul styles - tutorial
       />
-      {job?.recruiter_id !== user?.id && (
+      {job?.recruiter_id !== user?.id && user?.unsafeMetadata?.role === "candidate" && (
         <ApplyJobDrawer
           job={job}
           user={user}
