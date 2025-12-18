@@ -18,8 +18,7 @@ const SavedJobs = () => {
     if (isLoaded) {
       fnSavedJobs();
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isLoaded]);
+  }, [fnSavedJobs, isLoaded]);
 
   if (!isLoaded || loadingSavedJobs) {
     return <BarLoader className="mb-4" width={"100%"} color="#36d7b7" />;

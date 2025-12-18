@@ -90,6 +90,14 @@ const router = createBrowserRouter([
           </ProtectedRoute>
         ),
       },
+      {
+        path: "/jobs/:id",
+        element: (
+          <ProtectedRoute>
+            <JobPage />
+          </ProtectedRoute>
+        ),
+      },
     ],
   },
 ]);
@@ -98,14 +106,10 @@ function App() {
   return (
     <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
       {/* Background Animation */}
-      <div className="fixed inset-0 -z-10 overflow-hidden">
-        <Lottie
-          animationData={Business}
-          loop={true}
-          autoplay={true}
-          className="w-full h-full object-cover opacity-60 brightness-90 blur-[1px]"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/20 to-black/70"></div>
+      {/* Background Gradient */}
+      <div className="fixed inset-0 -z-10 bg-gradient-to-br from-background via-gray-900 to-black">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(56,189,248,0.1),transparent_50%)]"></div>
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_0%_0%,rgba(22,163,74,0.05),transparent_50%)]"></div>
       </div>
 
       <RouterProvider router={router} />

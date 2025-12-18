@@ -17,25 +17,28 @@ const CreatedApplications = () => {
   });
 
   useEffect(() => {
-    fnApplications();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+    if (user?.id) {
+      fnApplications();
+    }
+  }, [fnApplications, user?.id]);
 
   if (loadingApplications) {
     return <BarLoader className="mb-4" width={"100%"} color="#36d7b7" />;
   }
 
+  if (!applications?.length) {
+    return <div>No applications yet.</div>;
+  }
+
   return (
     <div className="flex flex-col gap-2">
-      {applications?.map((application) => {
-        return (
-          <ApplicationCard
-            key={application.id}
-            application={application}
-            isCandidate={true}
-          />
-        );
-      })}
+      {applications.map((application) => (
+        <ApplicationCard
+          key={application.id}
+          application={application}
+          isCandidate={true}
+        />
+      ))}
     </div>
   );
 };

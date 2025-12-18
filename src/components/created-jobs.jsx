@@ -17,9 +17,10 @@ const CreatedJobs = () => {
   });
 
   useEffect(() => {
-    fnCreatedJobs();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+    if (user?.id) {
+      fnCreatedJobs();
+    }
+  }, [fnCreatedJobs, user?.id]);
 
   return (
     <div>
