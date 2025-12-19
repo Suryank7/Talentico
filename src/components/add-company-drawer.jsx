@@ -16,7 +16,9 @@ import { useForm } from "react-hook-form";
 import useFetch from "@/hooks/use-fetch";
 import { addNewCompany } from "@/api/apiCompanies";
 import { BarLoader } from "react-spinners";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { toast } from "sonner";
+
 
 const schema = z.object({
   name: z.string().min(1, { message: "Company name is required" }),
@@ -33,6 +35,7 @@ const schema = z.object({
 });
 
 const AddCompanyDrawer = ({ fetchCompanies }) => {
+  const [open, setOpen] = useState(false);
   const {
     register,
     handleSubmit,
@@ -58,12 +61,14 @@ const AddCompanyDrawer = ({ fetchCompanies }) => {
   useEffect(() => {
     if (dataAddCompany?.length > 0) {
       fetchCompanies();
+      toast.success("Company Added Successfully");
+      setOpen(false);
     }
   }, [dataAddCompany, fetchCompanies]);
 
   return (
-    <Drawer>
-      <DrawerTrigger>
+    <Drawer open={open} onOpenChange={setOpen}>
+      <DrawerTrigger asChild>
         <Button type="button" size="sm" variant="secondary">
           Add Company
         </Button>
@@ -72,7 +77,7 @@ const AddCompanyDrawer = ({ fetchCompanies }) => {
         <DrawerHeader>
           <DrawerTitle>Add a New Company</DrawerTitle>
         </DrawerHeader>
-        <form className="flex gap-2 p-4 pb-0">
+        <form onSubmit={handleSubmit(onSubmit)} className="flex gap-2 p-4 pb-0">
           {/* Company Name */}
           <Input placeholder="Company name" {...register("name")} />
 
@@ -86,8 +91,7 @@ const AddCompanyDrawer = ({ fetchCompanies }) => {
 
           {/* Add Button */}
           <Button
-            type="button"
-            onClick={handleSubmit(onSubmit)}
+            type="submit"
             variant="destructive"
             className="w-40"
           >

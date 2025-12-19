@@ -46,7 +46,7 @@ const JobPage = () => {
     fnHiringStatus(isOpen).then(() => fnJob());
   };
 
-  if (!isLoaded || loadingJob) {
+  if (!isLoaded || (loadingJob && !job)) {
     return <BarLoader className="mb-4" width={"100%"} color="#36d7b7" />;
   }
 

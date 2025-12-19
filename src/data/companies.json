@@ -43,12 +43,12 @@
   {
     "name": "adobe",
     "path": "/companies/adobe.png",
-    "id": 8
+    "id": 9
   },
   {
     "name": "nvidia",
     "path": "/companies/nvidia.png",
-    "id": 8
+    "id": 10
   },
    {
     "name": "ibm",
@@ -58,7 +58,7 @@
   {
     "name": "oracle",
     "path": "/companies/Oracle.png",
-    "id": 8
+    "id": 11
   }
  
 ]

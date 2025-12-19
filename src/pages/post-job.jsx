@@ -23,6 +23,7 @@ import { Controller, useForm } from "react-hook-form";
 import { Navigate, useNavigate } from "react-router-dom";
 import { BarLoader } from "react-spinners";
 import { z } from "zod";
+import { toast } from "sonner";
 
 const schema = z.object({
   title: z.string().min(1, { message: "Title is required" }),
@@ -54,15 +55,30 @@ const PostJob = () => {
   } = useFetch(addNewJob);
 
   const onSubmit = (data) => {
-    fnCreateJob({
-      ...data,
-      recruiter_id: user.id,
-      isOpen: true,
-    });
+    console.log("Submitting Job Data:", data);
+    try {
+      fnCreateJob({
+        ...data,
+        company_id: parseInt(data.company_id),
+        recruiter_id: user.id,
+        isOpen: true,
+      });
+    } catch (error) {
+      console.error("Submission Error:", error);
+    }
   };
 
   useEffect(() => {
-    if (dataCreateJob?.length > 0) navigate("/jobs");
+     if (Object.keys(errors).length > 0) {
+       console.log("Form Errors:", errors);
+     }
+  }, [errors]);
+
+  useEffect(() => {
+    if (dataCreateJob?.length > 0) {
+      toast.success("Job Posted Successfully");
+      navigate("/jobs");
+    }
   }, [dataCreateJob, navigate]);
 
   const {
@@ -77,7 +93,7 @@ const PostJob = () => {
     }
   }, [isLoaded, fnCompanies]);
 
-  if (!isLoaded || loadingCompanies) {
+  if (!isLoaded) {
     return <BarLoader className="mb-4" width={"100%"} color="#36d7b7" />;
   }
 
@@ -139,7 +155,7 @@ const PostJob = () => {
                 <SelectContent>
                   <SelectGroup>
                     {companies?.map(({ name, id }) => (
-                      <SelectItem key={name} value={id}>
+                      <SelectItem key={name} value={String(id)}>
                         {name}
                       </SelectItem>
                     ))}

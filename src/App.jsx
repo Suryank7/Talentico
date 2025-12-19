@@ -5,6 +5,7 @@ import { ThemeProvider } from "./components/theme-provider";
 import Lottie from "lottie-react";
 import Business from "../src/data/Business.json";
 import { Routes, Route } from "react-router-dom";
+import { Toaster } from "sonner";
 import "./App.css";
 
 import LandingPage from "./pages/landing";
@@ -113,6 +114,7 @@ function App() {
       </div>
 
       <RouterProvider router={router} />
+      <Toaster richColors />
     </ThemeProvider>
   );
 }
